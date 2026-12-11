@@ -1,240 +1,464 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111">
-<title>STOLUX — Mebel katalogi</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>STOLUX — Premium Furniture</title>
 
 <style>
-:root{--bg:#f5f5f2;--ink:#151515;--muted:#777;--line:#deded9}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-a{color:inherit;text-decoration:none}
-.top{padding:22px 6vw;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:800;letter-spacing:.19em}
-.top small{font-size:10px;letter-spacing:.18em;color:var(--muted)}
-.hero{padding:74px 6vw 48px;max-width:1100px;margin:auto}
-.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--muted);margin:0 0 12px}
-.hero h1{font-size:clamp(38px,7vw,76px);line-height:.98;letter-spacing:-.055em;margin:0 0 18px;font-weight:600}
-.hero p.sub{color:#666;line-height:1.6;max-width:460px;font-size:14px}
-.grid{padding:12px 6vw 70px;max-width:1300px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 22px}
-.product{min-width:0}
-.cover{position:relative;width:100%;padding:0;border:0;background:#e7e7e3;display:block;overflow:hidden;cursor:pointer;aspect-ratio:4/3}
-.cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.cover:hover img{transform:scale(1.035)}
-.view{position:absolute;right:14px;bottom:14px;background:#fff;padding:10px 13px;font-size:9px;letter-spacing:.17em}
-.product-info{display:flex;justify-content:space-between;align-items:end;gap:12px;padding-top:16px}
-.product h2{font-size:clamp(17px,2vw,23px);letter-spacing:.04em;margin:0}
-.order{border:1px solid #222;background:transparent;padding:12px 13px;font-size:9px;letter-spacing:.1em;white-space:nowrap;cursor:pointer}
-.order:hover{background:#111;color:white}
-.order span{margin-left:10px}
-.contact{background:#111;color:#fff;padding:48px 6vw;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
-.contact h2{font-size:28px;margin:0 0 8px}
-.contact p{color:#bbb;font-size:13px;margin:0}
-.links{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;letter-spacing:.08em}
-.links a{border-bottom:1px solid #777;padding-bottom:5px}
-.foot{padding:18px 6vw;color:#777;font-size:10px;letter-spacing:.12em;display:flex;justify-content:space-between}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:5;align-items:center;justify-content:center;padding:18px}
-.modal.show{display:flex}
-.viewer{width:min(900px,100%);position:relative;text-align:center;color:white}
-.viewer img{max-width:100%;max-height:78vh;object-fit:contain}
-.viewer h3{font-size:13px;letter-spacing:.2em;font-weight:500}
-.close,.prev,.next{position:absolute;border:1px solid #777;color:white;background:#111;padding:10px 14px;cursor:pointer}
-.close{right:0;top:-45px}
-.prev{left:0;top:50%}
-.next{right:0;top:50%}
-@media(max-width:650px){
-.top{padding:18px 5vw}
-.hero{padding:54px 5vw 30px}
-.grid{padding:8px 5vw 48px;grid-template-columns:1fr;gap:28px}
-.product-info{align-items:center}
-.contact{padding:38px 5vw}
-.foot{padding:16px 5vw}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  color: #171717;
+}
+
+header {
+  text-align: center;
+  padding: 35px 20px 25px;
+  border-bottom: 1px solid #eee;
+}
+
+.logo {
+  font-size: 35px;
+  font-weight: 700;
+  letter-spacing: 9px;
+}
+
+.logo-sub {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #888;
+  margin-top: 9px;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px 45px;
+}
+
+.hero h1 {
+  font-size: clamp(25px, 4vw, 43px);
+  letter-spacing: 2px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.hero p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 520px;
+  margin: auto;
+}
+
+.line {
+  width: 45px;
+  height: 2px;
+  background: #171717;
+  margin: 25px auto 0;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 15px 22px 70px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-bottom: 30px;
+  color: #777;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 25px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #eee;
+  overflow: hidden;
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 1.15 / 1;
+  object-fit: contain;
+  display: block;
+  background: #fafafa;
+  padding: 8px;
+  cursor: pointer;
+  transition: transform .4s;
+}
+
+.card:hover .photo {
+  transform: scale(1.025);
+}
+
+.info {
+  padding: 19px;
+  text-align: center;
+}
+
+.name {
+  font-size: 17px;
+  letter-spacing: 2px;
+  margin-bottom: 17px;
+}
+
+.buttons {
+  display: flex;
+  gap: 9px;
+}
+
+.btn {
+  flex: 1;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 43px;
+  padding: 10px 8px;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: .5px;
+  border: 1px solid #171717;
+  background: #fff;
+  color: #171717;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn.dark {
+  background: #171717;
+  color: #fff;
+}
+
+.btn:hover {
+  background: #555;
+  color: #fff;
+}
+
+footer {
+  border-top: 1px solid #eee;
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 12px;
+  line-height: 2;
+  color: #777;
+}
+
+.footer-logo {
+  color: #171717;
+  font-size: 20px;
+  letter-spacing: 5px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+footer a {
+  color: #171717;
+  text-decoration: none;
+}
+
+/* GALEREYA */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0,0,0,.94);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.viewer {
+  width: 100%;
+  max-width: 850px;
+  text-align: center;
+  color: white;
+  position: relative;
+}
+
+.viewer img {
+  width: 100%;
+  height: 70vh;
+  object-fit: contain;
+}
+
+.vname {
+  font-size: 15px;
+  letter-spacing: 3px;
+  margin: 12px 0;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.controls button,
+.close {
+  background: transparent;
+  border: 1px solid #aaa;
+  color: white;
+  padding: 12px 20px;
+  cursor: pointer;
+}
+
+.close {
+  position: absolute;
+  right: 0;
+  top: -45px;
+  font-size: 23px;
+  padding: 5px 14px;
+}
+
+@media(max-width: 520px) {
+  header {
+    padding: 27px 12px 20px;
+  }
+
+  .logo {
+    font-size: 29px;
+  }
+
+  .hero {
+    padding: 48px 16px 35px;
+  }
+
+  .hero h1 {
+    font-size: 25px;
+  }
+
+  main {
+    padding: 12px 12px 45px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
+  }
+
+  .photo {
+    aspect-ratio: 1 / 1;
+    padding: 4px;
+  }
+
+  .info {
+    padding: 12px 7px;
+  }
+
+  .name {
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .buttons {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .btn {
+    min-height: 36px;
+    font-size: 10px;
+    padding: 8px 3px;
+  }
+
+  .viewer img {
+    height: 60vh;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header class="top">
-<div class="logo">STOLUX</div>
-<small>FURNITURE COLLECTION</small>
+<header>
+  <div class="logo">STOLUX</div>
+  <div class="logo-sub">PREMIUM FURNITURE</div>
 </header>
 
 <section class="hero">
-<p class="eyebrow">ZAMONAVIY MEBEL TO‘PLAMLARI</p>
-<h1>Uyingizga<br>mos tanlov.</h1>
-<p class="sub">STOLUX kolleksiyasi bilan tanishing. O‘zingizga yoqqan modelni tanlang va buyurtma berish uchun biz bilan bog‘laning.</p>
+  <h1>Uyingizga mos tanlov</h1>
+  <p>
+    Nafis dizayn, zamonaviy ko‘rinish va sifat.
+    STOLUX mebel kolleksiyasi bilan tanishing.
+  </p>
+  <div class="line"></div>
 </section>
 
-<main class="grid">
-
-<!-- KENZO -->
-<article class="product" data-name="KENZO">
-<button class="cover" aria-label="KENZO rasmlarini ko‘rish" onclick='openGallery(["images/20.jpg","images/25.jpg","images/26.jpg","images/27.jpg","images/28.jpg","images/29.jpg"],0,"KENZO")'>
-<img src="images/20.jpg" alt="KENZO mebel komplekti" loading="lazy">
-<span class="view">KO‘RISH</span>
-</button>
-<div class="product-info">
-<div>
-<p class="eyebrow">STOLUX COLLECTION</p>
-<h2>KENZO</h2>
-</div>
-<button class="order" onclick='location.href="https://t.me/Raimkulov23?text="+encodeURIComponent("Assalomu alaykum! KENZO modeli haqida ma’lumot olmoqchiman.")'>BUYURTMA BERISH <span>↗</span></button>
-</div>
-</article>
-
-<!-- KENZO PRO -->
-<article class="product" data-name="KENZO PRO">
-<button class="cover" aria-label="KENZO PRO rasmlarini ko‘rish" onclick='openGallery(["images/01.jpg","images/02.jpg","images/12.jpg","images/13.jpg","images/14.jpg","images/15.jpg"],0,"KENZO PRO")'>
-<img src="images/14.jpg" alt="KENZO PRO mebel komplekti" loading="lazy">
-<span class="view">KO‘RISH</span>
-</button>
-<div class="product-info">
-<div>
-<p class="eyebrow">STOLUX COLLECTION</p>
-<h2>KENZO PRO</h2>
-</div>
-<button class="order" onclick='location.href="https://t.me/Raimkulov23?text="+encodeURIComponent("Assalomu alaykum! KENZO PRO modeli haqida ma’lumot olmoqchiman.")'>BUYURTMA BERISH <span>↗</span></button>
-</div>
-</article>
-
-<!-- STOLUX -->
-<article class="product" data-name="STOLUX">
-<button class="cover" aria-label="STOLUX rasmlarini ko‘rish" onclick='openGallery(["images/04.jpg","images/05.jpg","images/06.jpg","images/07.jpg"],0,"STOLUX")'>
-<img src="images/06.jpg" alt="STOLUX mebel komplekti" loading="lazy">
-<span class="view">KO‘RISH</span>
-</button>
-<div class="product-info">
-<div>
-<p class="eyebrow">STOLUX COLLECTION</p>
-<h2>STOLUX</h2>
-</div>
-<button class="order" onclick='location.href="https://t.me/Raimkulov23?text="+encodeURIComponent("Assalomu alaykum! STOLUX modeli haqida ma’lumot olmoqchiman.")'>BUYURTMA BERISH <span>↗</span></button>
-</div>
-</article>
-
-<!-- EDEL -->
-<article class="product" data-name="EDEL">
-<button class="cover" aria-label="EDEL rasmlarini ko‘rish" onclick='openGallery(["images/08.jpg","images/09.jpg","images/10.jpg","images/11.jpg"],0,"EDEL")'>
-<img src="images/08.jpg" alt="EDEL mebel komplekti" loading="lazy">
-<span class="view">KO‘RISH</span>
-</button>
-<div class="product-info">
-<div>
-<p class="eyebrow">STOLUX COLLECTION</p>
-<h2>EDEL</h2>
-</div>
-<button class="order" onclick='location.href="https://t.me/Raimkulov23?text="+encodeURIComponent("Assalomu alaykum! EDEL modeli haqida ma’lumot olmoqchiman.")'>BUYURTMA BERISH <span>↗</span></button>
-</div>
-</article>
-
-<!-- MUZA -->
-<article class="product" data-name="MUZA">
-<button class="cover" aria-label="MUZA rasmlarini ko‘rish" onclick='openGallery(["images/16.jpg","images/17.jpg","images/18.jpg","images/19.jpg"],0,"MUZA")'>
-<img src="images/16.jpg" alt="MUZA mebel komplekti" loading="lazy">
-<span class="view">KO‘RISH</span>
-</button>
-<div class="product-info">
-<div>
-<p class="eyebrow">STOLUX COLLECTION</p>
-<h2>MUZA</h2>
-</div>
-<button class="order" onclick='location.href="https://t.me/Raimkulov23?text="+encodeURIComponent("Assalomu alaykum! MUZA modeli haqida ma’lumot olmoqchiman.")'>BUYURTMA BERISH <span>↗</span></button>
-</div>
-</article>
-
-<!-- AURELIA -->
-<article class="product" data-name="AURELIA">
-<button class="cover" aria-label="AURELIA rasmlarini ko‘rish" onclick='openGallery(["images/21.jpg","images/22.jpg","images/23.jpg","images/24.jpg"],0,"AURELIA")'>
-<img src="images/21.jpg" alt="AURELIA mebel komplekti" loading="lazy">
-<span class="view">KO‘RISH</span>
-</button>
-<div class="product-info">
-<div>
-<p class="eyebrow">STOLUX COLLECTION</p>
-<h2>AURELIA</h2>
-</div>
-<button class="order" onclick='location.href="https://t.me/Raimkulov23?text="+encodeURIComponent("Assalomu alaykum! AURELIA modeli haqida ma’lumot olmoqchiman.")'>BUYURTMA BERISH <span>↗</span></button>
-</div>
-</article>
-
-<!-- AURORA GOLD -->
-<article class="product" data-name="AURORA GOLD">
-<button class="cover" aria-label="AURORA GOLD rasmlarini ko‘rish" onclick='openGallery(["images/30.jpg","images/31.jpg","images/32.jpg","images/33.jpg"],0,"AURORA GOLD")'>
-<img src="images/31.jpg" alt="AURORA GOLD mebel komplekti" loading="lazy">
-<span class="view">KO‘RISH</span>
-</button>
-<div class="product-info">
-<div>
-<p class="eyebrow">STOLUX COLLECTION</p>
-<h2>AURORA GOLD</h2>
-</div>
-<button class="order" onclick='location.href="https://t.me/Raimkulov23?text="+encodeURIComponent("Assalomu alaykum! AURORA GOLD modeli haqida ma’lumot olmoqchiman.")'>BUYURTMA BERISH <span>↗</span></button>
-</div>
-</article>
-
+<main>
+  <div class="section-title">BIZNING KOLLEKSIYAMIZ</div>
+  <div class="grid" id="grid"></div>
 </main>
 
-<section class="contact">
-<div>
-<h2>Biz bilan bog‘laning</h2>
-<p>Buyurtma va qo‘shimcha ma’lumot uchun</p>
-</div>
-<nav class="links">
-<a href="https://t.me/Raimkulov23">TELEGRAM</a>
-<a href="https://www.instagram.com/stolux_mebel/">INSTAGRAM</a>
-<a href="tel:+998702188877">+998 70 218 88 77</a>
-</nav>
-</section>
-
-<footer class="foot">
-<span>© STOLUX</span>
-<span>MADE FOR YOUR HOME</span>
+<footer>
+  <div class="footer-logo">STOLUX</div>
+  <p>Uyingiz uchun mukammal tanlov.</p>
+  <p>O‘zbekiston bo‘ylab yetkazib berish mavjud.</p>
+  <p>Toshkent shahri bo‘ylab yetkazib berish bepul.</p>
+  <br>
+  <a href="https://t.me/stolux_mebel">Telegram</a>
+  &nbsp; | &nbsp;
+  <a href="https://www.instagram.com/stolux_mebel/">Instagram</a>
+  &nbsp; | &nbsp;
+  <a href="https://t.me/Raimkulov23">Bog‘lanish</a>
 </footer>
 
-<div class="modal" id="modal" onclick="if(event.target===this)closeGallery()">
-<div class="viewer">
-<button class="close" onclick="closeGallery()">YOPISH ✕</button>
-<button class="prev" onclick="step(-1)">‹</button>
-<img id="galleryImg" src="" alt="">
-<button class="next" onclick="step(1)">›</button>
-<h3 id="galleryTitle"></h3>
-<p id="galleryCount" style="font-size:11px;color:#aaa"></p>
-</div>
+<div class="modal" id="modal">
+  <div class="viewer">
+    <button class="close" id="close">×</button>
+    <div class="vname" id="vname"></div>
+    <img id="viewimg" alt="STOLUX mebel">
+    <div class="controls">
+      <button id="prev">‹ Oldingi</button>
+      <button id="next">Keyingi ›</button>
+    </div>
+  </div>
 </div>
 
 <script>
-let gallery=[],index=0;
+const products = [
+  {name:"AURELIA",dir:"01",count:4},
+  {name:"AURORA",dir:"02",count:4},
+  {name:"EDEL",dir:"03",count:4},
+  {name:"EDEL PRO",dir:"04",count:3},
+  {name:"KENZO",dir:"05",count:6},
+  {name:"KENZO PRO",dir:"06",count:4},
+  {name:"MONTESSA",dir:"07",count:5},
+  {name:"MUZA",dir:"08",count:4},
+  {name:"LADUNA",dir:"09",count:6},
+  {name:"ONYX GOLD",dir:"10",count:5},
+  {name:"SOFIALUX",dir:"11",count:4},
+  {name:"STOLUX",dir:"12",count:5}
+];
 
-function openGallery(images,i,name){
-gallery=images;
-index=i;
-document.getElementById('galleryTitle').textContent=name;
-showImage();
-document.getElementById('modal').classList.add('show');
+const grid = document.getElementById("grid");
+
+let current = null;
+let photoIndex = 0;
+
+products.forEach((p,i) => {
+
+  const card = document.createElement("article");
+  card.className = "card";
+
+  const img = document.createElement("img");
+  img.className = "photo";
+  img.src = `images/${p.dir}/01.jpg`;
+  img.alt = p.name;
+  img.loading = i > 1 ? "lazy" : "eager";
+  img.onclick = () => openGallery(p,0);
+
+  img.onerror = () => {
+    img.alt = p.name + " rasmi yuklanmadi";
+  };
+
+  const info = document.createElement("div");
+  info.className = "info";
+
+  const name = document.createElement("h2");
+  name.className = "name";
+  name.textContent = p.name;
+
+  const buttons = document.createElement("div");
+  buttons.className = "buttons";
+
+  const gallery = document.createElement("button");
+  gallery.className = "btn";
+  gallery.textContent = "RASMLARNI KO‘RISH";
+  gallery.onclick = () => openGallery(p,0);
+
+  const contact = document.createElement("a");
+  contact.className = "btn dark";
+  contact.textContent = "MUROJAAT QILISH";
+  contact.href =
+    "https://t.me/Raimkulov23?text=" +
+    encodeURIComponent(
+      "Assalomu alaykum! " + p.name +
+      " modeli haqida ma'lumot olmoqchiman."
+    );
+  contact.target = "_blank";
+  contact.rel = "noopener";
+
+  buttons.append(gallery,contact);
+  info.append(name,buttons);
+  card.append(img,info);
+  grid.append(card);
+
+});
+
+const modal = document.getElementById("modal");
+const viewimg = document.getElementById("viewimg");
+const vname = document.getElementById("vname");
+
+function openGallery(p,n) {
+  current = p;
+  photoIndex = n;
+  renderPhoto();
+  modal.classList.add("open");
 }
 
-function showImage(){
-document.getElementById('galleryImg').src=gallery[index];
-document.getElementById('galleryCount').textContent=(index+1)+' / '+gallery.length;
+function renderPhoto() {
+  viewimg.src =
+    `images/${current.dir}/${String(photoIndex+1).padStart(2,"0")}.jpg`;
+
+  vname.textContent =
+    current.name + "  ·  " +
+    (photoIndex+1) + " / " + current.count;
 }
 
-function step(d){
-index=(index+d+gallery.length)%gallery.length;
-showImage();
+function closeGallery() {
+  modal.classList.remove("open");
 }
 
-function closeGallery(){
-document.getElementById('modal').classList.remove('show');
-}
+document.getElementById("close").onclick = closeGallery;
 
-document.addEventListener('keydown',e=>{
-if(e.key==='Escape')closeGallery();
-if(e.key==='ArrowRight'&&gallery.length)step(1);
-if(e.key==='ArrowLeft'&&gallery.length)step(-1);
+document.getElementById("prev").onclick = () => {
+  photoIndex =
+    (photoIndex + current.count - 1) % current.count;
+  renderPhoto();
+};
+
+document.getElementById("next").onclick = () => {
+  photoIndex = (photoIndex + 1) % current.count;
+  renderPhoto();
+};
+
+modal.onclick = e => {
+  if(e.target === modal) closeGallery();
+};
+
+document.addEventListener("keydown",e => {
+  if(!modal.classList.contains("open")) return;
+
+  if(e.key === "Escape") closeGallery();
+
+  if(e.key === "ArrowRight")
+    document.getElementById("next").click();
+
+  if(e.key === "ArrowLeft")
+    document.getElementById("prev").click();
 });
 </script>
 
